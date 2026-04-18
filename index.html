@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dev Kumar — Sr. Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Unbounded:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #04080f;
+  --s1: #080f1e;
+  --s2: #0d1628;
+  --border: #162033;
+  --blue: #3b82f6;
+  --blue-glow: rgba(59,130,246,0.15);
+  --purple: #8b5cf6;
+  --amber: #f59e0b;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --muted2: #94a3b8;
+  --mono: 'DM Mono', monospace;
+  --display: 'Unbounded', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:14px;line-height:1.7;overflow-x:hidden}
+
+/* ── CANVAS NETWORK BG ── */
+#net{position:fixed;inset:0;z-index:0;opacity:.4;pointer-events:none}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;background:rgba(4,8,15,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.brand{font-family:var(--display);font-weight:700;font-size:.85rem;letter-spacing:-.02em;color:var(--text)}
+.brand span{color:var(--blue)}
+nav ul{display:flex;gap:2rem;list-style:none}
+nav a{color:var(--muted2);text-decoration:none;font-size:11px;letter-spacing:.12em;text-transform:uppercase;transition:color .2s}
+nav a:hover{color:var(--blue)}
+
+/* ── HERO ── */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:60px 2.5rem 0;z-index:1}
+.hero-inner{max-width:1000px;margin:0 auto;width:100%}
+
+.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(59,130,246,.25);background:rgba(59,130,246,.06);padding:5px 14px;font-size:11px;color:var(--blue);letter-spacing:.12em;text-transform:uppercase;margin-bottom:2rem;opacity:0;animation:rise .5s .1s forwards}
+.hero-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--blue);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 6px var(--blue)}50%{opacity:.3;box-shadow:none}}
+
+.hero-name{font-family:var(--display);font-weight:900;font-size:clamp(2.8rem,7vw,6rem);line-height:.92;letter-spacing:-.04em;margin-bottom:1.25rem;opacity:0;animation:rise .5s .2s forwards}
+.hero-name em{font-style:normal;color:var(--blue)}
+
+.hero-role{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:1.5rem;opacity:0;animation:rise .5s .35s forwards}
+
+.hero-bio{font-size:13px;color:var(--muted2);max-width:560px;line-height:1.85;margin-bottom:2.5rem;opacity:0;animation:rise .5s .5s forwards}
+
+.ctas{display:flex;flex-wrap:wrap;gap:10px;opacity:0;animation:rise .5s .65s forwards}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 22px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-decoration:none;transition:all .2s;cursor:pointer;white-space:nowrap}
+.btn-solid{background:var(--blue);color:#fff;border:1px solid var(--blue);font-weight:500}
+.btn-solid:hover{background:transparent;color:var(--blue);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--muted2);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-1px)}
+
+/* side stats */
+.side-stats{position:absolute;right:2.5rem;bottom:4rem;display:flex;flex-direction:column;gap:1.5rem;opacity:0;animation:slideL .6s .8s forwards}
+.s-item{text-align:right;padding-right:1rem;border-right:2px solid var(--blue)}
+.s-num{font-family:var(--display);font-size:1.8rem;font-weight:900;color:var(--blue);line-height:1}
+.s-lbl{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideL{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+
+/* ── SECTIONS ── */
+section{padding:5.5rem 2.5rem;max-width:1000px;margin:0 auto;position:relative;z-index:1}
+.sec-label{display:flex;align-items:center;gap:12px;font-size:10px;color:var(--blue);letter-spacing:.2em;text-transform:uppercase;margin-bottom:3rem}
+.sec-label::before{content:'';width:28px;height:1px;background:var(--blue)}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── SKILLS ── */
+.skills-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1px;border:1px solid var(--border);background:var(--border)}
+.sk-card{background:var(--s1);padding:1.5rem;position:relative;overflow:hidden;transition:background .2s}
+.sk-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(59,130,246,.04),transparent);opacity:0;transition:opacity .3s}
+.sk-card:hover{background:var(--s2)}
+.sk-card:hover::after{opacity:1}
+.sk-eyebrow{font-size:10px;color:var(--blue);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem;font-weight:500}
+.sk-title{font-family:var(--display);font-weight:600;font-size:.82rem;color:var(--text);margin-bottom:.9rem;line-height:1.3}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--s2);border:1px solid var(--border);color:var(--muted2);font-size:10px;padding:3px 9px;letter-spacing:.04em;transition:all .2s}
+.tag:hover{border-color:var(--blue);color:var(--blue)}
+
+/* ── METRICS ROW ── */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:3.5rem}
+.metric{background:var(--s1);padding:1.25rem;text-align:center}
+.m-val{font-family:var(--display);font-size:1.5rem;font-weight:900;color:var(--blue);line-height:1}
+.m-lbl{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+
+/* ── TIMELINE ── */
+.timeline{padding-left:1.75rem;position:relative}
+.timeline::before{content:'';position:absolute;left:0;top:6px;bottom:0;width:1px;background:linear-gradient(to bottom,var(--blue),transparent)}
+.tl-item{position:relative;margin-bottom:3rem;padding-left:1.5rem;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.tl-item.vis{opacity:1;transform:translateY(0)}
+.tl-item::before{content:'';position:absolute;left:-2.25rem;top:7px;width:9px;height:9px;border:1px solid var(--blue);background:var(--bg);border-radius:50%}
+.tl-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:.3rem}
+.tl-co{font-family:var(--display);font-weight:700;font-size:.92rem;color:var(--text)}
+.tl-date{font-size:11px;color:var(--amber);letter-spacing:.07em}
+.tl-role{font-size:11px;color:var(--blue);letter-spacing:.1em;margin-bottom:.9rem;text-transform:uppercase}
+.tl-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.tl-list li{font-size:12px;color:var(--muted2);padding-left:1.2rem;position:relative;line-height:1.75}
+.tl-list li::before{content:'›';position:absolute;left:0;color:var(--blue);font-weight:700}
+.tl-list strong{color:var(--text);font-weight:500}
+
+/* ── PROJECTS ── */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1rem}
+.proj-card{background:var(--s1);border:1px solid var(--border);padding:1.5rem;text-decoration:none;display:block;position:relative;transition:all .25s;overflow:hidden;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s,background .2s,border-color .2s}
+.proj-card.vis{opacity:1;transform:translateY(0)}
+.proj-card:hover{background:var(--s2);border-color:rgba(59,130,246,.4)}
+.proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--purple));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.proj-card:hover::before{transform:scaleX(1)}
+.proj-arrow{position:absolute;top:1rem;right:1rem;font-size:14px;color:var(--muted);transition:all .2s}
+.proj-card:hover .proj-arrow{color:var(--blue);transform:translate(2px,-2px)}
+.proj-stack{font-size:10px;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem}
+.proj-title{font-family:var(--display);font-weight:600;font-size:.88rem;color:var(--text);margin-bottom:.7rem;padding-right:2rem;line-height:1.3}
+.proj-desc{font-size:11px;color:var(--muted2);line-height:1.75}
+
+/* ── TERMINAL (pub) ── */
+.term{background:var(--s1);border:1px solid var(--border);overflow:hidden}
+.term-bar{background:var(--s2);border-bottom:1px solid var(--border);padding:10px 14px;display:flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot.r{background:#ff5f57}.dot.y{background:#ffbd2e}.dot.g{background:#28ca41}
+.term-body{padding:1.5rem;font-size:12px;color:var(--muted2);line-height:1.9}
+.tc{color:var(--blue)}.ts{color:var(--amber)}.tk{color:#a78bfa}.tx{color:var(--text)}
+.pub-links{display:flex;gap:1rem;margin-top:1rem;flex-wrap:wrap}
+.pl{color:var(--blue);text-decoration:none;font-size:11px;border-bottom:1px solid rgba(59,130,246,.3);padding-bottom:1px;transition:border-color .2s;letter-spacing:.04em}
+.pl:hover{border-color:var(--blue)}
+
+/* ── EDU ── */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.edu-card{background:var(--s1);border:1px solid var(--border);padding:1.5rem;position:relative;overflow:hidden}
+.edu-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--blue),transparent)}
+.edu-deg{font-size:10px;color:var(--amber);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem}
+.edu-school{font-family:var(--display);font-weight:600;font-size:.85rem;color:var(--text);line-height:1.3;margin-bottom:.25rem}
+.edu-field{font-size:11px;color:var(--muted2)}
+
+/* ── CTA SECTION ── */
+#contact{text-align:center}
+.cta-head{font-family:var(--display);font-weight:900;font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.04em;line-height:.95;margin-bottom:1rem}
+.cta-head span{color:var(--blue)}
+.cta-sub{font-size:12px;color:var(--muted);margin-bottom:2.5rem;letter-spacing:.05em}
+.cta-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);padding:2rem 2.5rem;text-align:center;font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:1}
+footer b{color:var(--blue);font-weight:400}
+
+/* ── SCROLL ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border)}
+::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+
+@media(max-width:768px){.side-stats{display:none}nav ul li:nth-child(n+4){display:none}.hero-name{font-size:2.6rem}.metrics{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<canvas id="net"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="brand">Dev<span>.</span>Kumar</div>
+  <ul>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Open to new opportunities</div>
+    <h1 class="hero-name">Dev<br><em>Kumar</em></h1>
+    <p class="hero-role">Sr. Software Engineer · Distributed Systems · Ad Tech · C++ · Go · AWS</p>
+    <p class="hero-bio">8+ years building high-concurrency, low-latency distributed systems at scale. Expert in C/C++17, Golang, and cloud-native platforms — architecting ad delivery infrastructure and real-time bidding pipelines that handle billions of requests daily.</p>
+    <div class="ctas">
+      <a href="mailto:devkumar.dklv@gmail.com" class="btn btn-solid">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Get in Touch
+      </a>
+      <a href="https://github.com/devthedevil" target="_blank" class="btn btn-ghost">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+      <a href="https://devthedevil.github.io/" target="_blank" class="btn btn-ghost">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Portfolio
+      </a>
+      <a href="https://linkedin.com/in/dev-kumar-79bb4618b/" target="_blank" class="btn btn-ghost">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://leetcode.com/u/dev_kumar_dklv/" target="_blank" class="btn btn-ghost">⌨ LeetCode</a>
+    </div>
+  </div>
+  <div class="side-stats">
+    <div class="s-item"><div class="s-num">8+</div><div class="s-lbl">Years</div></div>
+    <div class="s-item"><div class="s-num">1B+</div><div class="s-lbl">Req/day</div></div>
+    <div class="s-item"><div class="s-num">500K</div><div class="s-lbl">pkt/sec</div></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-label">// 01 · Technical Stack</div>
+  <div class="skills-wrap">
+    <div class="sk-card">
+      <div class="sk-eyebrow">[ PERF · CONCURRENCY ]</div>
+      <div class="sk-title">Languages & Performance</div>
+      <div class="tags"><span class="tag">C/C++17</span><span class="tag">Go (Golang)</span><span class="tag">Python</span><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">Network Programming</span><span class="tag">Concurrency</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-eyebrow">[ CLOUD · K8S ]</div>
+      <div class="sk-title">Cloud & Infrastructure</div>
+      <div class="tags"><span class="tag">AWS (EC2/S3/EKS)</span><span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">Terraform</span><span class="tag">GCP</span><span class="tag">Azure</span><span class="tag">Lambda</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-eyebrow">[ KAFKA · REDIS · NGINX ]</div>
+      <div class="sk-title">Distributed Systems & Middleware</div>
+      <div class="tags"><span class="tag">Microservices</span><span class="tag">Kafka</span><span class="tag">RabbitMQ</span><span class="tag">Redis</span><span class="tag">Nginx</span><span class="tag">gRPC</span><span class="tag">Load Balancing</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-eyebrow">[ RTB · VIDEO · AD DELIVERY ]</div>
+      <div class="sk-title">Ad Tech & Real-Time Systems</div>
+      <div class="tags"><span class="tag">Real-Time Bidding</span><span class="tag">Ad Delivery</span><span class="tag">Video Ad Platforms</span><span class="tag">High-Throughput Pipelines</span><span class="tag">Low-Latency</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-eyebrow">[ CI/CD · OBSERVABILITY ]</div>
+      <div class="sk-title">Practices & Tooling</div>
+      <div class="tags"><span class="tag">Agile/Scrum</span><span class="tag">CI/CD</span><span class="tag">TDD</span><span class="tag">Git</span><span class="tag">Jenkins</span><span class="tag">Distributed Tracing</span><span class="tag">Linux/Unix</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-eyebrow">[ DB · STORAGE ]</div>
+      <div class="sk-title">Data & Storage</div>
+      <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">Redis Cache</span><span class="tag">S3</span><span class="tag">DynamoDB</span><span class="tag">MongoDB</span><span class="tag">Oracle</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-label">// 02 · Experience</div>
+  <div class="metrics">
+    <div class="metric"><div class="m-val">500K+</div><div class="m-lbl">Req/day processed</div></div>
+    <div class="metric"><div class="m-val">35%</div><div class="m-lbl">Ad latency reduction</div></div>
+    <div class="metric"><div class="m-val">60%</div><div class="m-lbl">Memory overhead cut</div></div>
+    <div class="metric"><div class="m-val">55%</div><div class="m-lbl">Query time reduction</div></div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-head"><span class="tl-co">Sprouts AI</span><span class="tl-date">Mar 2025 – Present</span></div>
+      <div class="tl-role">Sr. Software Engineer · Chicago, IL</div>
+      <ul class="tl-list">
+        <li><strong>Architected high-concurrency backend platform</strong> using Go microservices and C++17 — gRPC handlers + goroutines processing 500K+ requests/day at sub-10ms p99 on Kubernetes/AWS EKS.</li>
+        <li><strong>Built end-to-end ad delivery pipeline</strong> — RTB decision engine, impression tracking, and ad targeting in Go/C++ supporting CPM/CPC models; reduced ad serving latency by 35%, fill rate +22%.</li>
+        <li><strong>Designed and tuned cache + middleware stack</strong> — Redis clusters with TTL eviction, Kafka consumer groups for async processing, Nginx rate-limiting; cut downstream service load by 50%.</li>
+        <li><strong>Mentored 3 junior engineers</strong> on distributed systems design, SDLC best practices, and Agile methodology through architecture reviews and structured code review processes.</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tl-head"><span class="tl-co">Resilience Inc</span><span class="tl-date">Aug 2023 – Mar 2025</span></div>
+      <div class="tl-role">Software Engineer · Chicago, IL</div>
+      <ul class="tl-list">
+        <li><strong>Built large-scale distributed service infrastructure</strong> in C++17 on Kubernetes — lock-free data structures + move semantics reduced memory overhead by 60%, throughput +30%.</li>
+        <li><strong>Optimized Nginx-fronted API gateway</strong> for high-availability video content delivery — handled 3x traffic spikes with zero downtime.</li>
+        <li><strong>Implemented distributed profiling framework</strong> cutting average request latency by 15% and enabling proactive SLA compliance across mission-critical endpoints.</li>
+        <li><strong>Deployed Redis caching + Kafka queue infrastructure</strong> — cache-aside patterns + dead-letter queue handling; reduced DB read load by 45%, improved event processing reliability.</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tl-head"><span class="tl-co">Tata Steel</span><span class="tl-date">Apr 2018 – Aug 2023</span></div>
+      <div class="tl-role">Software Engineer / IT Project Manager · Remote</div>
+      <ul class="tl-list">
+        <li><strong>Engineered real-time C++ backend services</strong> for large-scale industrial monitoring — deterministic 5ms response times across 50+ distributed endpoints.</li>
+        <li><strong>Developed Go-based internal tooling</strong> with Redis caching for hot-path data, reducing reporting query times by 55% across global operations teams.</li>
+        <li><strong>Implemented Kafka-based event streaming backbone</strong> — topic partitioning, consumer group strategies, Nginx-proxied endpoints; delivered 4 major platform releases on schedule.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-label">// 03 · Projects</div>
+  <div class="proj-grid">
+    <a href="https://github.com/devthedevil/Realtime-Stock-Market-Analysis" target="_blank" class="proj-card">
+      <div class="proj-arrow">↗</div>
+      <div class="proj-stack">Kafka · AWS · Distributed Systems</div>
+      <div class="proj-title">Real-Time Stock Market Analysis Pipeline</div>
+      <div class="proj-desc">Distributed high-throughput streaming pipeline ingesting 1M+ market events/sec via Kafka, processing with low-latency C++ consumers, storing to S3 — analogous to large-scale ad impression pipelines.</div>
+    </a>
+    <a href="https://github.com/devthedevil/CME-Multicast-Market-Data-Feed-Handler-C-" target="_blank" class="proj-card">
+      <div class="proj-arrow">↗</div>
+      <div class="proj-stack">C++ · UDP Multicast · Low-Latency</div>
+      <div class="proj-title">CME MDP 3.0 Multicast Feed Handler</div>
+      <div class="proj-desc">Production-grade low-latency UDP multicast feed handler in C++ processing 500K+ packets/sec with lock-free ring buffers — demonstrating RTB-class ad delivery infrastructure design patterns.</div>
+    </a>
+  </div>
+</section>
+
+<!-- PUBLICATION -->
+<section id="publication" style="padding-top:0">
+  <div class="sec-label">// 04 · IEEE Publication</div>
+  <div class="term">
+    <div class="term-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+    <div class="term-body">
+      <span class="tc">$</span> <span class="tk">cat</span> publication.json<br><br>
+      {<br>
+      &nbsp;&nbsp;<span class="tx">"title"</span>: <span class="ts">"Comparative study of movie recommendation system using feature engineering and improved error function"</span>,<br>
+      &nbsp;&nbsp;<span class="tx">"venue"</span>: <span class="ts">"IEEE INCOFT 2021"</span>,<br>
+      &nbsp;&nbsp;<span class="tx">"isbn"</span>: <span class="ts">"978-1-66545047-8"</span>,<br>
+      &nbsp;&nbsp;<span class="tx">"doi"</span>: <span class="ts">"10.1109/INCOFT55651.2022.10094480"</span><br>
+      }<br><br>
+      <span class="tc">$</span> <span class="tk">echo</span> <span class="ts">"peer-reviewed · published in IEEE Xplore"</span>
+      <div class="pub-links">
+        <a href="https://ieeexplore.ieee.org/document/10094480" target="_blank" class="pl">↗ IEEE Xplore</a>
+        <a href="https://github.com/devthedevil/Comparative-Study-of-Movie-Recommendation-System/blob/main/Netflix_Movie.ipynb" target="_blank" class="pl">↗ Source Code</a>
+        <a href="https://drive.google.com/file/d/1rayr6Cht6quyLUJOXWOAcBi_rxQp2Ol0/view" target="_blank" class="pl">↗ Certificate</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="padding-top:2rem">
+  <div class="sec-label">// 05 · Education</div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-deg">M.S. Computer Science</div>
+      <div class="edu-school">Illinois Institute of Technology</div>
+      <div class="edu-field">Chicago, Illinois</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-deg">B.Tech Computer Science</div>
+      <div class="edu-school">National Institute of Technology, Calicut</div>
+      <div class="edu-field">Kerala, India</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-label" style="justify-content:center;margin-bottom:2rem">// 06 · Let's Connect</div>
+  <h2 class="cta-head">Let's build<br><span>something fast.</span></h2>
+  <p class="cta-sub">Chicago, IL &nbsp;·&nbsp; Open to Senior / Staff roles &nbsp;·&nbsp; Hybrid or On-site</p>
+  <div class="cta-links">
+    <a href="mailto:devkumar.dklv@gmail.com" class="btn btn-solid">✉ devkumar.dklv@gmail.com</a>
+    <a href="tel:+13125328223" class="btn btn-ghost">☎ +1 312 532 8223</a>
+  </div>
+</section>
+
+<footer><b>Dev Kumar</b> &nbsp;·&nbsp; Sr. Software Engineer &nbsp;·&nbsp; Chicago, IL &nbsp;·&nbsp; Distributed Systems &amp; Ad Tech</footer>
+
+<script>
+// ── NETWORK CANVAS ──
+const canvas = document.getElementById('net');
+const ctx = canvas.getContext('2d');
+let W, H, nodes = [], mouse = {x:-999,y:-999};
+const BLUE = '59,130,246';
+
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize();
+window.addEventListener('resize',()=>{resize();init()});
+window.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+
+function init(){
+  nodes=[];
+  const count = Math.floor((W*H)/18000);
+  for(let i=0;i<count;i++){
+    nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.5})
+  }
+}
+init();
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  nodes.forEach(n=>{
+    n.x+=n.vx; n.y+=n.vy;
+    if(n.x<0||n.x>W) n.vx*=-1;
+    if(n.y<0||n.y>H) n.vy*=-1;
+    const dm=Math.hypot(n.x-mouse.x,n.y-mouse.y);
+    const glow=dm<120?1-(dm/120):0;
+    ctx.beginPath();
+    ctx.arc(n.x,n.y,n.r+(glow*2),0,Math.PI*2);
+    ctx.fillStyle=`rgba(${BLUE},${.4+glow*.6})`;
+    ctx.fill();
+  });
+  for(let i=0;i<nodes.length;i++){
+    for(let j=i+1;j<nodes.length;j++){
+      const d=Math.hypot(nodes[i].x-nodes[j].x,nodes[i].y-nodes[j].y);
+      if(d<120){
+        ctx.beginPath();
+        ctx.moveTo(nodes[i].x,nodes[i].y);
+        ctx.lineTo(nodes[j].x,nodes[j].y);
+        ctx.strokeStyle=`rgba(${BLUE},${(.6-(d/120))*.35})`;
+        ctx.lineWidth=.6;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+// ── SCROLL ANIMATIONS ──
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')});
+},{threshold:.1});
+document.querySelectorAll('.tl-item,.proj-card').forEach((el,i)=>{
+  el.style.transitionDelay=`${i*.1}s`;
+  io.observe(el);
+});
+</script>
+</body>
+</html>
